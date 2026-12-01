@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Proagroindustria · Centro de Operaciones Digital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0E7A3C; --g2:#0A5C2D; --g3:#0A7A3D; --g-l:#E9F5EE; --g-b:#C9E7D5;
+  --r:#C8102E; --r-l:#FDEDEF; --r-b:#F3C2C9;
+  --a:#B45309; --a-l:#FEF3E2;
+  --t1:#0B0F14; --t2:#3F4854; --t3:#6B7280; --t4:#9CA3AF;
+  --bd:#E4E7EB; --bd2:#F1F3F5; --bg:#fff; --bg2:#F7F8FA; --bg3:#F1F3F5;
+  --sb:250px;
+}
+html,body{height:100%}
+body{
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg2); color:var(--t1); font-size:13.5px; line-height:1.45;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.num,.k-v,td.num,th.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#D3D8DE;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:#B9C0C8}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============ TOPBAR ============ */
+.topbar{
+  height:58px;background:#fff;border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;gap:16px;padding:0 20px;position:sticky;top:0;z-index:80;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:var(--sb);margin-left:-20px;padding-left:20px;height:58px;border-right:1px solid var(--bd)}
+.brand img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
+.brand .fb{display:none;align-items:center;gap:9px}
+.brand .fb .mk{width:30px;height:30px;border-radius:4px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.brand .fb .tx{line-height:1.05}
+.brand .fb .tx b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:var(--g2)}
+.brand .fb .tx span{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);font-weight:700}
+.search{flex:1;max-width:420px;position:relative}
+.search input{
+  width:100%;height:33px;border:1px solid var(--bd);border-radius:5px;background:var(--bg2);
+  padding:0 12px 0 32px;font-size:12.5px;outline:none;transition:.14s
+}
+.search input:focus{background:#fff;border-color:var(--g-b);box-shadow:0 0 0 3px rgba(14,122,60,.09)}
+.search svg{position:absolute;left:10px;top:9px;opacity:.45}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tb-chip{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:3px;background:var(--a-l);color:var(--a);border:1px solid #F5DDB8}
+.live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3);font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(14,122,60,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,122,60,.45)}70%{box-shadow:0 0 0 7px rgba(14,122,60,0)}100%{box-shadow:0 0 0 0 rgba(14,122,60,0)}}
+.icon-btn{width:33px;height:33px;border-radius:5px;border:1px solid var(--bd);background:#fff;display:grid;place-items:center;cursor:pointer;position:relative;transition:.14s}
+.icon-btn:hover{background:var(--bg3)}
+.icon-btn .dot{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;border-radius:99px;background:var(--r);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;padding:0 3px}
+.avatar{display:flex;align-items:center;gap:9px;padding-left:10px;border-left:1px solid var(--bd);cursor:pointer}
+.avatar .av{width:31px;height:31px;border-radius:50%;background:var(--g-l);color:var(--g2);display:grid;place-items:center;font-weight:800;font-size:11.5px;border:1px solid var(--g-b)}
+.avatar .who{line-height:1.15}
+.avatar .who b{display:block;font-size:12px;font-weight:700}
+.avatar .who span{font-size:10.5px;color:var(--t3)}
+
+/* ============ SHELL ============ */
+.shell{display:flex;min-height:calc(100vh - 58px)}
+.sidebar{
+  width:var(--sb);flex:none;background:#fff;border-right:1px solid var(--bd);
+  padding:14px 12px 30px;position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;
+}
+.nav-group{padding:12px 4px 4px}
+.nav-group h4{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--t4);font-weight:800;padding:0 10px 7px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:4px;font-size:12.5px;font-weight:600;color:var(--t2);cursor:pointer;border-left:2px solid transparent;margin-bottom:1px;transition:.12s;user-select:none}
+.nav-item:hover{background:var(--bg3);color:var(--t1)}
+.nav-item.on{background:var(--g-l);color:var(--g2);border-left-color:var(--g);font-weight:700}
+.nav-item svg{flex:none;opacity:.85}
+.nav-item.on svg{opacity:1}
+.nav-item .bdg{margin-left:auto;font-size:9.5px;font-weight:800;background:var(--r);color:#fff;padding:1px 6px;border-radius:99px;letter-spacing:.02em}
+.sb-foot{margin-top:20px;padding:12px 10px;border-top:1px solid var(--bd2)}
+.sb-foot .st{display:flex;justify-content:space-between;font-size:10.5px;color:var(--t3);padding:3px 0}
+.sb-foot .st b{color:var(--t1);font-weight:700}
+
+/* ============ MAIN ============ */
+main{flex:1;min-width:0;padding:24px 28px 60px}
+.page-head{display:flex;align-items:flex-end;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.crumbs{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--t4);font-weight:700;margin-bottom:6px}
+.page-head h1{font-size:23px;font-weight:800;letter-spacing:-.025em;color:var(--t1);line-height:1.15}
+.page-head .sub{font-size:12.5px;color:var(--t3);margin-top:4px}
+.head-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.btn{font-size:12px;font-weight:650;padding:7px 13px;border-radius:4px;border:1px solid var(--bd);background:#fff;color:var(--t1);cursor:pointer;transition:.13s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--bg3);border-color:#D5DAE0}
+.btn.primary{background:var(--g);border-color:var(--g);color:#fff}
+.btn.primary:hover{background:var(--g2);border-color:var(--g2)}
+.btn.danger{background:#fff;border-color:var(--r-b);color:var(--r)}
+.btn.danger:hover{background:var(--r-l)}
+.btn.sm{padding:3.5px 9px;font-size:10.5px;border-radius:3px}
+.sel{height:31px;border:1px solid var(--bd);border-radius:4px;background:#fff;padding:0 9px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;outline:none}
+.sel:focus{border-color:var(--g-b)}
+
+/* ============ GRID ============ */
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g21{grid-template-columns:1.85fr 1fr}
+.g12{grid-template-columns:1fr 1.85fr}
+.g31{grid-template-columns:1.5fr 1fr 1fr}
+
+/* ============ CARD ============ */
+.card{background:#fff;border:1px solid var(--bd);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--bd2);flex:none}
+.card-h h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--t3);font-weight:800}
+.card-h .r{margin-left:auto;display:flex;gap:7px;align-items:center}
+.card-b{padding:15px}
+.card-b.flush{padding:0}
+.card-b.tight{padding:11px 15px}
+
+/* ============ KPI ============ */
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:13px 15px;position:relative;overflow:hidden;transition:.16s}
+.kpi:hover{border-color:#D3D9DF}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g)}
+.kpi.warn::before{background:var(--a)} .kpi.bad::before{background:var(--r)} .kpi.neutral::before{background:#A8B0BA}
+.k-l{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--t3);font-weight:800;line-height:1.3}
+.k-v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:7px;line-height:1.05}
+.k-v small{font-size:11.5px;font-weight:700;color:var(--t3);letter-spacing:0;margin-left:3px}
+.k-m{font-size:11px;color:var(--t3);margin-top:6px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:800;padding:1.5px 6px;border-radius:3px;background:var(--g-l);color:var(--g2);letter-spacing:.02em}
+.chip.dn{background:var(--r-l);color:var(--r)}
+.chip.nt{background:var(--bg3);color:var(--t2)}
+.bar{height:4px;background:var(--bd2);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--g);transition:width .55s cubic-bezier(.4,0,.2,1)}
+.bar i.w{background:var(--a)} .bar i.b{background:var(--r)}
+
+/* ============ TABLE ============ */
+.tw{overflow:auto}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+.t thead th{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);font-weight:800;text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);background:#FCFCFD;position:sticky;top:0;z-index:3;white-space:nowrap}
+.t td{padding:9.5px 12px;border-bottom:1px solid var(--bd2);vertical-align:middle;white-space:nowrap}
+.t tbody tr:hover{background:#FAFBFD}
+.t tbody tr:last-child td{border-bottom:none}
+.t .num{text-align:right}
+.t .muted{color:var(--t3)}
+.t .strong{font-weight:700;color:var(--t1)}
+.t tr.new{animation:rowin 1.6s ease}
+@keyframes rowin{0%{background:rgba(14,122,60,.16)}100%{background:transparent}}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:2.5px 7px;border-radius:3px;letter-spacing:.03em;white-space:nowrap}
+.pill.ok{background:var(--g-l);color:var(--g2)}
+.pill.w{background:var(--a-l);color:var(--a)}
+.pill.b{background:var(--r-l);color:var(--r)}
+.pill.n{background:var(--bg3);color:var(--t2)}
+.pill i{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ============ MISC ============ */
+.mini{font-size:11.5px;color:var(--t3);line-height:1.6}
+.mini b{color:var(--t1)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--t3);font-weight:600}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:2px}
+.empty{padding:26px 15px;text-align:center;color:var(--t4);font-size:12px}
+.divider{height:1px;background:var(--bd2);margin:12px 0}
+
+.field{margin-bottom:11px}
+.field label{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);font-weight:800;margin-bottom:4px}
+.field input,.field select{width:100%;height:33px;border:1px solid var(--bd);border-radius:4px;background:#fff;padding:0 10px;font-size:12.5px;outline:none;transition:.13s}
+.field input:focus,.field select:focus{border-color:var(--g-b);box-shadow:0 0 0 3px rgba(14,122,60,.09)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:0;margin-bottom:12px;border:1px solid var(--bd);border-radius:4px;overflow:hidden}
+.seg label{flex:1;text-align:center;padding:7px;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:var(--t3);transition:.13s}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--g);color:#fff}
+.msg{font-size:11px;min-height:15px;margin:6px 0;font-weight:600}
+.msg.err{color:var(--r)} .msg.ok{color:var(--g)}
+
+.drop{border:1.5px dashed #C9D1DA;border-radius:6px;padding:22px 16px;text-align:center;background:#FCFCFD;cursor:pointer;transition:.15s}
+.drop:hover{border-color:var(--g);background:var(--g-l)}
+.drop b{display:block;font-size:12.5px;margin-bottom:3px;color:var(--t1)}
+.drop span{font-size:11px;color:var(--t3)}
+.prog{height:5px;background:var(--bd2);border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+
+/* ============ TREN CARD ============ */
+.tren{border:1px solid var(--bd);border-radius:6px;padding:15px;background:#fff}
+.tren .th{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.tren .th b{font-size:13px;font-weight:800}
+.tren .th .pill{margin-left:auto}
+.metric{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--bd2);font-size:12px}
+.metric:last-child{border:none}
+.metric span{color:var(--t3)}
+.metric b{font-variant-numeric:tabular-nums}
+
+/* ============ ALERT ROW ============ */
+.arow{display:flex;gap:11px;padding:11px 15px;border-bottom:1px solid var(--bd2);cursor:pointer;transition:.12s;align-items:flex-start}
+.arow:hover{background:#FAFBFD}
+.arow:last-child{border-bottom:none}
+.arow .ic{width:26px;height:26px;border-radius:4px;display:grid;place-items:center;flex:none;font-size:12px;font-weight:800}
+.arow.high .ic{background:var(--r-l);color:var(--r)}
+.arow.med .ic{background:var(--a-l);color:var(--a)}
+.arow.low .ic{background:var(--g-l);color:var(--g2)}
+.arow .tx{flex:1;min-width:0}
+.arow .tx b{display:block;font-size:12.5px;font-weight:700;margin-bottom:1px}
+.arow .tx span{font-size:11px;color:var(--t3);display:block;line-height:1.4}
+.arow .tm{font-size:10px;color:var(--t4);font-weight:700;white-space:nowrap;padding-top:2px}
+
+/* ============ TOAST / MODAL ============ */
+#toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:400}
+.toast{background:#0B0F14;color:#fff;padding:11px 15px;border-radius:5px;font-size:12.5px;font-weight:600;box-shadow:0 8px 26px rgba(0,0,0,.28);animation:tin .28s ease;max-width:340px;border-left:3px solid var(--g)}
+.toast.warn{border-left-color:#F59E0B} .toast.err{border-left-color:var(--r)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.overlay{position:fixed;inset:0;background:rgba(11,15,20,.55);backdrop-filter:blur(2px);display:none;place-items:center;z-index:500;padding:20px}
+.overlay.on{display:grid}
+.modal{background:#fff;border-radius:8px;max-width:640px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:min .22s ease}
+@keyframes min{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.modal .mh{padding:17px 20px;border-bottom:1px solid var(--bd2);display:flex;align-items:flex-start;gap:12px}
+.modal .mh h3{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.modal .mh p{font-size:11.5px;color:var(--t3);margin-top:3px}
+.modal .mh .x{margin-left:auto;background:none;border:none;font-size:22px;line-height:1;color:var(--t4);cursor:pointer;padding:0 2px}
+.modal .mh .x:hover{color:var(--t1)}
+.modal .mb{padding:18px 20px}
+.modal .mf{padding:14px 20px;border-top:1px solid var(--bd2);display:flex;gap:8px;justify-content:flex-end;background:var(--bg2)}
+.tl{list-style:none;border-left:2px solid var(--bd);margin-left:8px;padding-left:0}
+.tl li{position:relative;padding:0 0 16px 20px;font-size:12.5px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:'';position:absolute;left:-7px;top:3px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #CBD2DA}
+.tl li.done::before{background:var(--g);border-color:var(--g)}
+.tl li.now::before{background:var(--a);border-color:var(--a);box-shadow:0 0 0 3px var(--a-l)}
+.tl li b{display:block;font-size:12.5px;margin-bottom:1px}
+.tl li span{color:var(--t3);font-size:11.5px}
+
+@media (max-width:1440px){ .g5{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:1180px){
+  .g4,.g31{grid-template-columns:repeat(2,1fr)}
+  .g21,.g12{grid-template-columns:1fr}
+  :root{--sb:64px}
+  .brand{min-width:64px} .brand .fb .tx,.nav-item span.lb,.nav-group h4,.sb-foot{display:none}
+  .nav-item{justify-content:center;padding:10px}
+}
+@media (max-width:820px){
+  .g5,.g4,.g3,.g2,.g31{grid-template-columns:1fr}
+  main{padding:16px}
+  .search{display:none}
+  .avatar .who{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img id="logoImg" src="https://www.proagroindustria.com/wp-content/uploads/2020/05/fondo.png"
+         alt="Proagroindustria"
+         onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'">
+    <div class="fb" id="logoFb">
+      <div class="mk">P</div>
+      <div class="tx"><b>proagroindustria</b><span>Grupo Proagro</span></div>
+    </div>
+  </div>
+
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input placeholder="Buscar pedido, camión, cliente, lote…">
+  </div>
+
+  <div class="tb-right">
+    <span class="tb-chip">DEMO · DATOS SIMULADOS</span>
+    <span class="live"><i></i> En vivo</span>
+    <button class="icon-btn" id="btnAuto" title="Pausar simulación">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button class="icon-btn" onclick="go('alertas')" title="Alertas">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 003.4 0"/></svg>
+      <span class="dot" id="bellCount">0</span>
+    </button>
+    <div class="avatar">
+      <div class="av">DR</div>
+      <div class="who"><b>Dirección</b><span>Proagroindustria</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="view"></main>
+</div>
+
+<div id="toasts"></div>
+<div class="overlay" id="ov"><div class="modal" id="ovBody"></div></div>
+
+<script>
+/* =========================================================================
+   PROAGROINDUSTRIA · CENTRO DE OPERACIONES DIGITAL — DEMO FUNCIONAL
+   Datos simulados con fines de demostración comercial.
+   ========================================================================= */
+
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mins=ms=>ms/60000;
+const N=(n,d=0)=>new Intl.NumberFormat('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const MXN=n=>'$'+N(n,0);
+const hhmm=d=>d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false});
+const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':String(Math.round(n));
+
+/* ---------------- CATÁLOGOS ---------------- */
+const PRODUCTOS=['Urea granulada','Urea prillada','Urea técnica'];
+const TRANSPORTISTAS=['Transportes del Golfo','Logística Istmo','Fletes Coatzacoalcos','Transportes Pajaritos','Grupo Minatitlán','TUGSA','Autotransportes Papaloapan'];
+const CLIENTES=['Fertilizantes del Sureste','Agro Insumos Veracruz','Distribuidora Agro del Golfo','Coop. Agrícola Papaloapan','Nutrientes del Trópico','Agroservicios Istmo','Insumos del Sureste','Comercializadora Olmeca'];
+const DESTINOS=['Villahermosa, TAB','Córdoba, VER','Minatitlán, VER','Coatzacoalcos, VER','Tuxtla Gutiérrez, CHIS','Puebla, PUE','Mérida, YUC','Veracruz, VER'];
+const SLA_MIN=90, PLAN_DIA=1750;
+
+/* ---------------- ICONOS ---------------- */
+const IC={
+ dash:'<rect x="2.5" y="2.5" width="7.5" height="7.5" rx="1.2"/><rect x="14" y="2.5" width="7.5" height="7.5" rx="1.2"/><rect x="2.5" y="14" width="7.5" height="7.5" rx="1.2"/><rect x="14" y="14" width="7.5" height="7.5" rx="1.2"/>',
+ truck:'<path d="M2 6h11v10H2z"/><path d="M13 9h3.5l3.5 3.6V16h-7z"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17" cy="18.5" r="2"/>',
+ factory:'<path d="M2 21V9l5 3V9l5 3V4h6v17z"/><path d="M17 8h2V5h-2"/>',
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4"/><path d="M12 11v10"/>',
+ chart:'<path d="M3 20V13"/><path d="M8.5 20V7"/><path d="M14 20V11"/><path d="M19.5 20V3"/>',
+ money:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c-.7-1-1.8-1.5-3-1.5-1.6 0-2.8.9-2.8 2.1 0 1.4 1.3 1.9 2.8 2.2 1.6.3 2.9.8 2.9 2.2 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.5-3.1-1.5"/>',
+ wrench:'<path d="M20 4.5a4.6 4.6 0 01-6.1 6.1L6 18.5a2.4 2.4 0 11-3.4-3.4L10.5 7a4.6 4.6 0 016.1-6.1l-2.9 2.9 2.5 2.5z"/>',
+ bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 003.4 0"/>',
+ db:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+};
+const icon=(k,s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+
+/* ---------------- NAV ---------------- */
+const NAV=[
+ {g:'Operación',items:[
+   {id:'dashboard',lb:'Panel Ejecutivo',ic:'dash'},
+   {id:'muelle',lb:'Muelle y Despacho',ic:'truck'},
+   {id:'produccion',lb:'Producción',ic:'factory'},
+   {id:'inventario',lb:'Inventarios',ic:'box'}
+ ]},
+ {g:'Comercial y Finanzas',items:[
+   {id:'ventas',lb:'Ventas y Pedidos',ic:'chart'},
+   {id:'finanzas',lb:'Finanzas',ic:'money'}
+ ]},
+ {g:'Soporte',items:[
+   {id:'mantenimiento',lb:'Mantenimiento',ic:'wrench'},
+   {id:'alertas',lb:'Centro de Alertas',ic:'bell'},
+   {id:'sistemas',lb:'Sistemas e Integración',ic:'db'}
+ ]}
+];
+
+/* ---------------- ESTADO ---------------- */
+const S={
+  view:'dashboard', auto:true, seq:2400,
+  mov:[], pedidos:[], trenes:[], inventario:[], mantos:[], integraciones:[],
+  hist7:[]
+};
+
+function seed(){
+  const now=new Date();
+  const start=new Date(now); start.setHours(6,30,0,0);
+
+  // Pedidos
+  S.pedidos=CLIENTES.slice(0,8).map((c,i)=>({
+    folio:'PED-2026-0'+(450+i),
+    cliente:c, destino:DESTINOS[i], producto:PRODUCTOS[i%3],
+    comprometido:[420,380,300,260,240,200,180,150][i],
+    precio:[7800,7850,7900,7750,7820,7880,7700,7950][i],
+    entrega:new Date(now.getTime()+rnd(0,6)*864e5)
+  }));
+
+  // Movimientos del día
+  const total=68;
+  for(let i=0;i<total;i++){
+    const f=i/total;
+    const entrada=new Date(start.getTime()+(now-start)*f*0.94+rnd(-7,7)*6e4);
+    if(entrada>now) continue;
+    const ped=pick(S.pedidos);
+    const enPatio = i>total-10 && Math.random()<0.65;
+    let salida=null;
+    if(!enPatio){
+      salida=new Date(entrada.getTime()+rnd(26,104)*6e4);
+      if(salida>now) salida=null;
+    }
+    S.mov.push({
+      id:++S.seq, placas:'XC-'+rnd(10000,99999), transportista:pick(TRANSPORTISTAS),
+      producto:ped.producto, ton:rnd(238,318)/10, entrada, salida,
+      pedido:ped.folio, cliente:ped.cliente, destino:ped.destino,
+      anden:'A'+rnd(1,6), nuevo:false
+    });
+  }
+
+  // Trenes de producción
+  S.trenes=[
+    {id:'Tren 1', cap:1800, plan:1500, real:1486, estado:'Operando', ef:96.4, paros:1,
+     nh3:712, gas:26800, temp:186, pres:142, ultimo:'hace 12 min'},
+    {id:'Tren 2', cap:1200, plan:900, real:0, estado:'Mantenimiento programado', ef:0, paros:0,
+     nh3:0, gas:0, temp:0, pres:0, ultimo:'paro 06:00'}
+  ];
+
+  // Inventario
+  S.inventario=[
+    {sku:'UR-GRA-01',prod:'Urea granulada',almacen:'Almacén Norte · Nave 1',ton:4820,cap:6500,lote:'L-2606-A',lib:new Date(Date.now()+2*864e5)},
+    {sku:'UR-GRA-02',prod:'Urea granulada',almacen:'Almacén Norte · Nave 2',ton:2140,cap:4000,lote:'L-2606-B',lib:new Date(Date.now()+9*864e5)},
+    {sku:'UR-PRI-01',prod:'Urea prillada',almacen:'Almacén Sur · Nave 3',ton:1960,cap:3200,lote:'L-2605-C',lib:new Date(Date.now()+14*864e5)},
+    {sku:'UR-TEC-01',prod:'Urea técnica',almacen:'Almacén Sur · Nave 4',ton:640,cap:1500,lote:'L-2604-D',lib:new Date(Date.now()+21*864e5)},
+    {sku:'UR-GRA-03',prod:'Urea granulada',almacen:'Patio de Muelle · Silo 1',ton:3180,cap:5000,lote:'L-2606-E',lib:new Date(Date.now()+5*864e5)},
+    {sku:'UR-PRI-02',prod:'Urea prillada',almacen:'Patio de Muelle · Silo 2',ton:410,cap:2500,lote:'L-2603-F',lib:new Date(Date.now()+1*864e5)}
+  ];
+
+  // Mantenimiento
+  const EQ=['Compresor de CO₂ K-201','Bomba de amoniaco P-104','Granulador G-101','Torre de prilling T-301','Caldera auxiliar B-402','Banda transportadora BT-07','Sistema de enfriamiento E-205','Válvula de seguridad VS-118'];
+  S.mantos=EQ.map((e,i)=>({
+    ot:'OT-'+(3310+i), equipo:e,
+    tipo:['Preventivo','Correctivo','Predictivo','Preventivo','Correctivo','Preventivo','Predictivo','Correctivo'][i],
+    prioridad:['Media','Alta','Baja','Media','Crítica','Baja','Media','Alta'][i],
+    estado:['En ejecución','Programada','Programada','Concluida','En ejecución','Concluida','Programada','En ejecución'][i],
+    resp:pick(['J. Ramírez','M. Aguilar','L. Domínguez','R. Cano','S. Bautista','E. Zúñiga']),
+    horas:rnd(2,14)
+  }));
+
+  // Integraciones
+  S.integraciones=[
+    {n:'Excel / Cortes de patio',t:'Archivo',st:'Conectado',lat:'2.1 s',reg:'12,480'},
+    {n:'Báscula camionera · Muelle',t:'API REST',st:'Conectado',lat:'0.4 s',reg:'1,204'},
+    {n:'SAP Pemex (consulta de pedidos)',t:'Web Service',st:'Parcial',lat:'3.8 s',reg:'318'},
+    {n:'Portal de clientes',t:'API REST',st:'Conectado',lat:'0.9 s',reg:'2,940'},
+    {n:'Correo corporativo / notificaciones',t:'SMTP',st:'Conectado',lat:'—',reg:'486'},
+    {n:'Sensores de planta (IoT)',t:'MQTT',st:'Conectado',lat:'0.2 s',reg:'48,210'},
+    {n:'Facturación CFDI',t:'PAC',st:'Conectado',lat:'1.6 s',reg:'902'}
+  ];
+
+  // Histórico 7 días
+  S.hist7=Array.from({length:7},(_,i)=>{
+    const d=new Date(); d.setDate(d.getDate()-(6-i));
+    return {
+      lb:d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.',''),
+      prod:rnd(1380,1620), desp:rnd(1250,1700), ped:rnd(1100,1800)
+    };
+  });
+  S.hist7[6].prod=S.trenes[0].real;
+}
+seed();
+
+/* ---------------- CÁLCULOS ---------------- */
+function K(){
+  const desp=S.mov.filter(m=>m.salida);
+  const ton=desp.reduce((a,m)=>a+m.ton,0);
+  const patio=S.mov.filter(m=>!m.salida);
+  const ciclos=desp.map(m=>mins(m.salida-m.entrada));
+  const ciclo=ciclos.length?ciclos.reduce((a,b)=>a+b,0)/ciclos.length:0;
+  const sla=ciclos.length?ciclos.filter(c=>c<=SLA_MIN).length/ciclos.length*100:0;
+  return {ton,patio:patio.length,patioList:patio,ciclo,sla,desp,total:S.mov.length};
+}
+
+function alertas(){
+  const now=new Date(), out=[];
+  S.mov.filter(m=>!m.salida).forEach(m=>{
+    const t=Math.round(mins(now-m.entrada));
+    if(t>SLA_MIN) out.push({
+      sev:'high', ic:'!', tipo:'SLA excedido',
+      titulo:'Camión '+m.placas+' · '+t+' min en patio',
+      detalle:'SLA '+SLA_MIN+' min · Pedido '+m.pedido+' · '+m.anden+' · '+N(m.ton,1)+' ton',
+      t:hace(m.entrada), mov:m
+    });
+  });
+  const sum={}; S.mov.forEach(m=>sum[m.pedido]=(sum[m.pedido]||0)+m.ton);
+  S.pedidos.forEach(p=>{
+    const d=sum[p.folio]||0, pct=d/p.comprometido*100;
+    if(pct>=78 && pct<100) out.push({
+      sev:'med', ic:'%', tipo:'Pedido al '+Math.round(pct)+'%',
+      titulo:p.folio+' · '+p.cliente,
+      detalle:N(d,1)+' de '+N(p.comprometido,0)+' ton comprometidas · entrega '+p.entrega.toLocaleDateString('es-MX',{day:'2-digit',month:'short'}),
+      t:'hoy', ped:p
+    });
+  });
+  S.inventario.filter(i=>i.ton/i.cap<0.25).forEach(i=>{
+    out.push({sev:'med',ic:'▤',tipo:'Inventario bajo',
+      titulo:i.prod+' · '+i.almacen,
+      detalle:N(i.ton,0)+' de '+N(i.cap,0)+' ton de capacidad ('+Math.round(i.ton/i.cap*100)+'%)',
+      t:'hoy', inv:i});
+  });
+  S.trenes.filter(t=>t.estado!=='Operando').forEach(t=>{
+    out.push({sev:'low',ic:'⚙',tipo:'Producción',
+      titulo:t.id+' en '+t.estado.toLowerCase(),
+      detalle:'Capacidad '+N(t.cap,0)+' ton/día fuera de línea',
+      t:'hoy', tren:t});
+  });
+  return out;
+}
+function hace(d){
+  const m=Math.round(mins(new Date()-d));
+  if(m<60) return 'hace '+m+' min';
+  const h=Math.floor(m/60); return 'hace '+h+' h';
+}
+
+/* ---------------- CHARTS ---------------- */
+function chartGrouped(labels, series, opt={}){
+  const W=800, H=opt.h||220, padL=48,padR=14,padT=14,padB=28;
+  const iw=W-padL-padR, ih=H-padT-padB;
+  const max=Math.max(...series.flatMap(s=>s.values),1);
+  const mag=Math.pow(10,Math.floor(Math.log10(max)));
+  const top=Math.ceil(max/(mag/2))*(mag/2)||1;
+  const n=labels.length, slot=iw/n;
+  const bw=Math.min(20,(slot*0.66)/series.length);
+  let g='';
+  for(let i=0;i<=4;i++){
+    const y=padT+ih-(ih*i/4), v=top*i/4;
+    g+=`<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="#EEF0F3" stroke-width="1"/>`;
+    g+=`<text x="${padL-9}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#9CA3AF">${short(v)}</text>`;
+  }
+  labels.forEach((lb,i)=>{
+    const cx=padL+slot*i+slot/2;
+    series.forEach((s,j)=>{
+      const v=s.values[i]||0, bh=ih*v/top;
+      const x=cx-(bw*series.length+2*(series.length-1))/2+bw*j+j*2;
+      g+=`<rect x="${x}" y="${padT+ih-bh}" width="${bw}" height="${Math.max(bh,1)}" rx="2" fill="${s.color}" opacity="${s.op||1}"/>`;
+    });
+    g+=`<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="10" fill="#6B7280" font-weight="600">${lb}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">${g}</svg>`;
+}
+
+function chartLine(labels, values, opt={}){
+  const W=800,H=opt.h||200,padL=48,padR=14,padT=14,padB=28;
+  const iw=W-padL-padR, ih=H-padT-padB;
+  const max=Math.max(...values,1)*1.12;
+  const n=values.length;
+  const pts=values.map((v,i)=>{
+    const x=padL+(iw/(n-1))*i, y=padT+ih-(ih*v/max);
+    return [x,y];
+  });
+  let g='';
+  for(let i=0;i<=4;i++){
+    const y=padT+ih-(ih*i/4);
+    g+=`<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="#EEF0F3"/>`;
+    g+=`<text x="${padL-9}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#9CA3AF">${short(max*i/4)}</text>`;
+  }
+  const line=pts.map(p=>p[0]+','+p[1]).join(' ');
+  const area=`${padL},${padT+ih} ${line} ${W-padR},${padT+ih}`;
+  g+=`<polygon points="${area}" fill="rgba(14,122,60,.08)"/>`;
+  g+=`<polyline points="${line}" fill="none" stroke="#0E7A3C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{
+    g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#fff" stroke="#0E7A3C" stroke-width="2"/>`;
+    g+=`<text x="${p[0]}" y="${H-9}" text-anchor="middle" font-size="10" fill="#6B7280" font-weight="600">${labels[i]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">${g}</svg>`;
+}
+
+function donut(items,size=168,centerLabel='TON'){
+  const total=items.reduce((a,b)=>a+b.v,0)||1;
+  const r=64, c=2*Math.PI*r; let off=0, segs='';
+  items.forEach(it=>{
+    const len=c*it.v/total;
+    segs+=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${it.c}" stroke-width="20"
+      stroke-dasharray="${Math.max(len-2,0)} ${c-len+2}" stroke-dashoffset="${-off}"
+      transform="rotate(-90 90 90)"/>`;
+    off+=len;
+  });
+  return `<svg viewBox="0 0 180 180" width="${size}" height="${size}">
+    ${segs}
+    <text x="90" y="87" text-anchor="middle" font-size="23" font-weight="800" fill="#0B0F14">${short(total)}</text>
+    <text x="90" y="104" text-anchor="middle" font-size="9" font-weight="800" fill="#9CA3AF" letter-spacing="1.2">${centerLabel}</text>
+  </svg>`;
+}
+
+/* ---------------- COMPONENTES ---------------- */
+function kpi({l,v,u,d,dd,meta,st='ok',bar}){
+  return `<div class="kpi ${st}">
+    <div class="k-l">${l}</div>
+    <div class="k-v">${v}${u?`<small>${u}</small>`:''}</div>
+    <div class="k-m">${d?`<span class="chip ${dd==='dn'?'dn':(dd==='nt'?'nt':'')}">${d}</span>`:''}${meta||''}</div>
+    ${bar!=null?`<div class="bar"><i class="${st==='warn'?'w':st==='bad'?'b':''}" style="width:${Math.min(100,bar)}%"></i></div>`:''}
+  </div>`;
+}
+function card(title,body,right='',flush=false){
+  return `<div class="card">
+    <div class="card-h"><h3>${title}</h3>${right?`<div class="r">${right}</div>`:''}</div>
+    <div class="card-b ${flush?'flush':''}">${body}</div>
+  </div>`;
+}
+function head(crumb,title,sub,actions=''){
+  return `<div class="page-head">
+    <div><div class="crumbs">${crumb}</div><h1>${title}</h1><p class="sub">${sub}</p></div>
+    <div class="head-actions">${actions}</div>
+  </div>`;
+}
+function toast(txt,cls=''){
+  const d=document.createElement('div');
+  d.className='toast '+cls; d.textContent=txt;
+  $('#toasts').appendChild(d);
+  setTimeout(()=>{d.style.transition='.3s';d.style.opacity='0';d.style.transform='translateY(8px)';},3400);
+  setTimeout(()=>d.remove(),3750);
+}
+function modal(html){ $('#ovBody').innerHTML=html; $('#ov').classList.add('on'); }
+function closeModal(){ $('#ov').classList.remove('on'); }
+$('#ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeModal(); });
+
+/* ---------------- VISTAS ---------------- */
+const V={};
+
+/* ====== DASHBOARD ====== */
+V.dashboard=()=>{
+  const k=K(), al=alertas();
+  const patioPct=k.patio/12*100;
+  const cumpl=k.ton/PLAN_DIA*100;
+  const mix=[
+    {n:'Urea granulada',v:4820+2140+3180,c:'#0E7A3C'},
+    {n:'Urea prillada',v:1960+410,c:'#3FA36B'},
+    {n:'Urea técnica',v:640,c:'#A9D4BB'}
+  ];
+  const totalMix=mix.reduce((a,b)=>a+b.v,0);
+  const topClientes=S.pedidos.slice(0,5).map(p=>{
+    const d=S.mov.filter(m=>m.pedido===p.folio).reduce((a,m)=>a+m.ton,0);
+    return {...p,desp:d,pct:d/p.comprometido*100};
+  }).sort((a,b)=>b.desp-a.desp);
+
+  const body=`
+  ${head('Proagroindustria / Coatzacoalcos, Veracruz','Panel Ejecutivo',
+    'Consolidado de operación, comercial y finanzas · actualización continua',
+    `<select class="sel"><option>Hoy</option><option>Últimos 7 días</option><option>Mes en curso</option></select>
+     <button class="btn" onclick="exportCSV()">Exportar CSV</button>
+     <button class="btn primary" onclick="go('muelle')">Ir a operación</button>`)}
+
+  <div class="grid g5">
+    ${kpi({l:'Producción del día',v:N(S.trenes[0].real),u:'ton',d:'▲ 3.2%',meta:'vs. ayer · plan '+N(S.trenes[0].plan),bar:S.trenes[0].real/S.trenes[0].plan*100})}
+    ${kpi({l:'Despachado en muelle',v:N(k.ton),u:'ton',d:'▲ 1.8%',meta:'de '+N(PLAN_DIA)+' planificadas',bar:cumpl,st:cumpl>=70?'ok':'warn'})}
+    ${kpi({l:'Camiones en patio',v:k.patio,d:k.patio<=12?'Dentro':'Excedido',dd:k.patio<=12?'':'dn',meta:'meta ≤ 12 unidades',bar:patioPct,st:k.patio<=12?'ok':'bad'})}
+    ${kpi({l:'Ciclo promedio en patio',v:Math.round(k.ciclo),u:'min',d:k.ciclo<=SLA_MIN?'▼ 6 min':'▲ 9 min',dd:k.ciclo<=SLA_MIN?'':'dn',meta:'SLA ≤ '+SLA_MIN+' min',bar:k.ciclo/SLA_MIN*100,st:k.ciclo<=SLA_MIN?'ok':'warn'})}
+    ${kpi({l:'Cumplimiento de pedidos',v:Math.round(k.sla),u:'%',d:'▲ 2 pts',meta:'meta ≥ 95% · '+k.total+' movimientos',bar:k.sla,st:k.sla>=95?'ok':'warn'})}
+  </div>
+
+  <div class="grid g21">
+    ${card('Producción vs. despacho · últimos 7 días',
+      `<div class="legend" style="margin-bottom:10px">
+         <span><i style="background:#0E7A3C"></i>Producción</span>
+         <span><i style="background:#7FC29B"></i>Despacho</span>
+         <span><i style="background:#D5DBE0"></i>Pedidos</span>
+       </div>
+       ${chartGrouped(S.hist7.map(d=>d.lb),[
+         {color:'#0E7A3C',values:S.hist7.map(d=>d.prod)},
+         {color:'#7FC29B',values:S.hist7.map(d=>d.desp)},
+         {color:'#D5DBE0',values:S.hist7.map(d=>d.ped)}
+       ],{h:236})}`,
+      `<button class="btn sm" onclick="exportCSV()">Exportar</button>`)}
+    ${card('Mezcla de inventario por producto',
+      `<div style="display:flex;justify-content:center;padding:6px 0 14px">${donut(mix,168,'TONELADAS')}</div>
+       ${mix.map(m=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px">
+         <i style="width:9px;height:9px;border-radius:2px;background:${m.c}"></i>
+         <span style="flex:1;color:var(--t2)">${m.n}</span>
+         <b style="font-variant-numeric:tabular-nums">${N(m.v)}</b>
+         <span style="color:var(--t3);width:38px;text-align:right">${Math.round(m.v/totalMix*100)}%</span>
+       </div>`).join('')}`)}
+  </div>
+
+  <div class="grid g21">
+    ${card('Cumplimiento por cliente · top 5',
+      `<div class="tw"><table class="t">
+        <thead><tr><th>Cliente</th><th>Destino</th><th class="num">Despachado</th><th class="num">Comprometido</th><th style="width:130px">Avance</th><th>Estado</th></tr></thead>
+        <tbody>${topClientes.map(c=>{
+          const st=c.pct>=100?['ok','Cumplido']:c.pct>=78?['w','En curso']:['n','Programado'];
+          return `<tr>
+            <td class="strong">${c.cliente}</td>
+            <td class="muted">${c.destino}</td>
+            <td class="num">${N(c.desp,1)}</td>
+            <td class="num muted">${N(c.comprometido)}</td>
+            <td><div class="bar" style="margin:0"><i class="${st[0]==='ok'?'':st[0]==='w'?'w':''}" style="width:${Math.min(100,c.pct)}%"></i></div></td>
+            <td><span class="pill ${st[0]}">${st[1]}</span></td>
+          </tr>`}).join('')}</tbody>
+      </table></div>`, '', true)}
+    ${card('Alertas activas <span class="pill b" style="margin-left:6px">'+al.length+'</span>',
+      al.slice(0,5).map(a=>`
+        <div class="arow ${a.sev==='high'?'high':a.sev==='med'?'med':'low'}" onclick="go('alertas')">
+          <div class="ic">${a.ic}</div>
+          <div class="tx"><b>${a.titulo}</b><span>${a.detalle}</span></div>
+          <div class="tm">${a.t}</div>
+        </div>`).join('') || '<div class="empty">Sin alertas activas</div>',
+      `<button class="btn sm" onclick="go('alertas')">Ver todas</button>`, true)}
+  </div>
+
+  <div class="grid g3">
+    ${card('Muelle · ocupación del patio',
+      `<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px">
+        <span style="font-size:34px;font-weight:800;letter-spacing:-.03em">${k.patio}</span>
+        <span style="font-size:12px;color:var(--t3);font-weight:600">/ 12 posiciones</span>
+      </div>
+      <div class="bar" style="height:7px"><i class="${k.patio>12?'b':k.patio>10?'w':''}" style="width:${Math.min(100,patioPct)}%"></i></div>
+      <div class="mini" style="margin-top:12px">Andenes activos: <b>A1 · A2 · A3 · A4 · A5 · A6</b><br>Báscula operando · <b>1,204</b> lecturas hoy</div>`)}
+    ${card('Producción · estado de trenes',
+      S.trenes.map(t=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd2)">
+          <b style="width:58px;font-size:12.5px">${t.id}</b>
+          <div style="flex:1">
+            <div class="bar" style="margin:0"><i class="${t.estado==='Operando'?'':'w'}" style="width:${t.ef}%"></i></div>
+            <div style="font-size:10.5px;color:var(--t3);margin-top:3px">${N(t.real)} / ${N(t.plan)} ton · ${t.ef}% eficiencia</div>
+          </div>
+          <span class="pill ${t.estado==='Operando'?'ok':'w'}">${t.estado==='Operando'?'Operando':'Paro'}</span>
+        </div>`).join('')+
+      `<div class="mini" style="margin-top:11px">Capacidad instalada: <b>3,000 ton/día</b> · Disponible hoy: <b>${N(S.trenes.reduce((a,t)=>a+(t.estado==='Operando'?t.cap:0),0))} ton/día</b></div>`)}
+    ${card('Finanzas · indicadores del día',
+      (()=>{
+        const ton=S.trenes[0].real, precio=7820, costo=5940;
+        const ing=ton*precio, cst=ton*costo, mar=ing-cst;
+        return `
+        <div class="metric"><span>Ingreso estimado</span><b>${MXN(ing)}</b></div>
+        <div class="metric"><span>Costo de producción</span><b>${MXN(cst)}</b></div>
+        <div class="metric"><span>Margen bruto</span><b style="color:var(--g2)">${MXN(mar)}</b></div>
+        <div class="metric"><span>Margen por tonelada</span><b>${MXN(precio-costo)}</b></div>
+        <div class="metric"><span>Margen %</span><b>${(mar/ing*100).toFixed(1)}%</b></div>
+        <div class="mini" style="margin-top:10px">Cifras estimadas con precio de referencia de urea al día de hoy.</div>`;
+      })())}
+  </div>`;
+  return body;
+};
+
+/* ====== MUELLE ====== */
+V.muelle=()=>{
+  const k=K();
+  const patioList=[...k.patioList].sort((a,b)=>a.entrada-b.entrada);
+  const recientes=[...S.mov].sort((a,b)=>b.entrada-a.entrada).slice(0,18);
+  const horas=[];
+  const h0=6, h1=Math.max(new Date().getHours(),9);
+  for(let h=h0;h<=h1;h++){
+    horas.push({lb:String(h).padStart(2,'0')+'h',
+      v:S.mov.filter(m=>m.entrada.getHours()===h).length});
+  }
+
+  return `
+  ${head('Operación / Logística de salida','Muelle y Despacho',
+    'Control de patio, andenes y cumplimiento de SLA en tiempo real',
+    `<select class="sel"><option>Turno actual</option><option>Turno 1</option><option>Turno 2</option></select>
+     <button class="btn" onclick="exportCSV()">Exportar reporte</button>
+     <button class="btn primary" onclick="simularRetraso()">Simular incidente</button>`)}
+
+  <div class="grid g4" id="muKpis">
+    ${kpi({l:'Camiones en patio',v:k.patio,d:k.patio<=12?'Normal':'Excedido',dd:k.patio<=12?'':'dn',meta:'meta ≤ 12',bar:k.patio/12*100,st:k.patio<=12?'ok':'bad'})}
+    ${kpi({l:'Despachado hoy',v:N(k.ton),u:'ton',d:'▲ 1.8%',meta:'plan '+N(PLAN_DIA)+' ton',bar:k.ton/PLAN_DIA*100,st:k.ton/PLAN_DIA>=0.7?'ok':'warn'})}
+    ${kpi({l:'Ciclo promedio',v:Math.round(k.ciclo),u:'min',d:k.ciclo<=SLA_MIN?'Óptimo':'Revisar',dd:k.ciclo<=SLA_MIN?'':'dn',meta:'SLA ≤ '+SLA_MIN+' min',bar:k.ciclo/SLA_MIN*100,st:k.ciclo<=SLA_MIN?'ok':'warn'})}
+    ${kpi({l:'Cumplimiento SLA',v:Math.round(k.sla),u:'%',d:'▲ 2 pts',meta:k.total+' movimientos del día',bar:k.sla,st:k.sla>=95?'ok':'warn'})}
+  </div>
+
+  <div class="grid g21">
+    ${card('Camiones en patio · orden de atención',
+      patioList.length?`<div class="tw"><table class="t">
+        <thead><tr><th>Placas</th><th>Transportista</th><th>Pedido</th><th>Andén</th><th class="num">Ton</th><th>Entrada</th><th class="num">Tiempo</th><th>Estado</th><th></th></tr></thead>
+        <tbody>${patioList.map(m=>{
+          const t=Math.round(mins(new Date()-m.entrada));
+          const late=t>SLA_MIN;
+          return `<tr>
+            <td class="strong">${m.placas}</td>
+            <td class="muted">${m.transportista}</td>
+            <td class="muted">${m.pedido}</td>
+            <td>${m.anden}</td>
+            <td class="num">${N(m.ton,1)}</td>
+            <td>${hhmm(m.entrada)}</td>
+            <td class="num" style="color:${late?'var(--r)':'inherit'};font-weight:${late?'800':'400'}">${t} min</td>
+            <td><span class="pill ${late?'b':'w'}">${late?'Retrasado':'En patio'}</span></td>
+            <td><button class="btn sm" onclick="cerrarCamion(${m.id})">Registrar salida</button></td>
+          </tr>`}).join('')}</tbody>
+      </table></div>`:'<div class="empty">No hay camiones en patio en este momento.</div>','',true)}
+    ${card('Registrar movimiento',
+      `<form id="movForm" autocomplete="off">
+        <div class="seg">
+          <label><input type="radio" name="tipo" value="salida" checked>Salida</label>
+          <label><input type="radio" name="tipo" value="entrada">Entrada</label>
+        </div>
+        <div class="field"><label>Pedido</label><select id="fPed">${S.pedidos.map(p=>`<option value="${p.folio}">${p.folio} · ${p.cliente}</option>`).join('')}</select></div>
+        <div class="row2">
+          <div class="field"><label>Placas</label><input id="fPla" placeholder="XC-48291"></div>
+          <div class="field"><label>Toneladas</label><input id="fTon" type="number" step="0.1" value="28.5"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Transportista</label><select id="fTra">${TRANSPORTISTAS.map(t=>`<option>${t}</option>`).join('')}</select></div>
+          <div class="field"><label>Andén</label><select id="fAnd">${['A1','A2','A3','A4','A5','A6'].map(a=>`<option>${a}</option>`).join('')}</select></div>
+        </div>
+        <div class="msg" id="fMsg"></div>
+        <button class="btn primary" style="width:100%;justify-content:center;padding:9px" type="submit">Guardar movimiento</button>
+      </form>
+      <div class="mini" style="margin-top:12px;text-align:center;border-top:1px solid var(--bd2);padding-top:10px">
+        Registro en <b>&lt; 60 s</b> desde tablet o celular en patio. Sin capacitación extensa.
+      </div>`, '', false)}
+  </div>
+
+  <div class="grid g2">
+    ${card('Flujo de camiones por hora',
+      chartGrouped(horas.map(h=>h.lb),[{color:'#0E7A3C',values:horas.map(h=>h.v)}],{h:200}))}
+    ${card('Movimientos recientes', `<div class="tw" style="max-height:262px"><table class="t">
+      <thead><tr><th>Folio</th><th>Placas</th><th>Cliente</th><th class="num">Ton</th><th>Entrada</th><th>Salida</th><th class="num">Ciclo</th><th>Estado</th></tr></thead>
+      <tbody>${recientes.map(m=>{
+        const e=estadoDe(m);
+        const t=m.salida?Math.round(mins(m.salida-m.entrada)):Math.round(mins(new Date()-m.entrada));
+        return `<tr class="${m.nuevo?'new':''}">
+          <td class="muted">${String(m.id).slice(-4)}</td>
+          <td class="strong">${m.placas}</td>
+          <td class="muted">${m.cliente}</td>
+          <td class="num">${N(m.ton,1)}</td>
+          <td>${hhmm(m.entrada)}</td>
+          <td>${m.salida?hhmm(m.salida):'—'}</td>
+          <td class="num">${t} min</td>
+          <td><span class="pill ${e.cls}">${e.txt}</span></td>
+        </tr>`}).join('')}</tbody></table></div>`, '', true)}
+  </div>`;
+};
+function estadoDe(m){
+  if(m.salida) return {cls:'ok',txt:'Despachado'};
+  const t=mins(new Date()-m.entrada);
+  return t>SLA_MIN?{cls:'b',txt:'Retrasado'}:{cls:'w',txt:'En patio'};
+}
+
+/* ====== PRODUCCIÓN ====== */
+V.produccion=()=>{
+  const t1=S.trenes[0];
+  return `
+  ${head('Operación / Planta Coatzacoalcos','Producción de Urea',
+    'Trenes de amoniaco-urea · eficiencia, consumos y paros',
+    `<select class="sel"><option>Turno actual</option><option>Últimas 24 h</option></select>
+     <button class="btn" onclick="exportCSV()">Exportar</button>
+     <button class="btn primary" onclick="toast('Orden de trabajo creada (demo)')">Nueva orden</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Producción hoy',v:N(t1.real),u:'ton',d:'▲ 3.2%',meta:'plan '+N(t1.plan)+' ton',bar:t1.real/t1.plan*100})}
+    ${kpi({l:'Eficiencia de tren',v:t1.ef,u:'%',d:'▲ 1.4 pts',meta:'meta ≥ 94%',bar:t1.ef,st:'ok'})}
+    ${kpi({l:'Consumo de gas natural',v:N(t1.gas),u:'MMBTU',d:'▼ 2.1%',meta:'por tonelada producida'})}
+    ${kpi({l:'Paros no programados',v:t1.paros,d:'Dentro',meta:'meta ≤ 2 por turno',st:t1.paros<=2?'ok':'warn'})}
+  </div>
+
+  <div class="grid g2">
+    ${S.trenes.map(t=>`
+      <div class="card"><div class="card-h"><h3>${t.id} · ${N(t.cap)} ton/día de capacidad</h3>
+        <div class="r"><span class="pill ${t.estado==='Operando'?'ok':'w'}"><i></i>${t.estado}</span></div></div>
+        <div class="card-b">
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-size:32px;font-weight:800;letter-spacing:-.03em">${N(t.real)}</span>
+            <span style="font-size:12px;color:var(--t3);font-weight:700">/ ${N(t.plan)} ton plan</span>
+          </div>
+          <div class="bar" style="height:7px;margin:9px 0 14px"><i class="${t.estado==='Operando'?'':'w'}" style="width:${t.plan?t.real/t.plan*100:0}%"></i></div>
+          <div class="metric"><span>Eficiencia</span><b>${t.ef}%</b></div>
+          <div class="metric"><span>Consumo de amoniaco</span><b>${N(t.nh3)} ton</b></div>
+          <div class="metric"><span>Gas natural</span><b>${N(t.gas)} MMBTU</b></div>
+          <div class="metric"><span>Temperatura de reactor</span><b>${t.temp?t.temp+' °C':'—'}</b></div>
+          <div class="metric"><span>Presión de síntesis</span><b>${t.pres?t.pres+' bar':'—'}</b></div>
+          <div class="metric"><span>Último evento</span><b>${t.ultimo}</b></div>
+          ${t.estado!=='Operando'?`<div class="mini" style="margin-top:11px;padding:9px;background:var(--a-l);border-radius:4px;color:var(--a);font-weight:600">
+            Paro programado. Reincorporación estimada: 14:30 h.</div>`:''}
+        </div></div>`).join('')}
+  </div>
+
+  <div class="grid g21">
+    ${card('Producción diaria · últimos 7 días',
+      `<div class="legend" style="margin-bottom:10px"><span><i style="background:#0E7A3C"></i>Producción real</span><span><i style="background:#D5DBE0"></i>Plan</span></div>
+       ${chartGrouped(S.hist7.map(d=>d.lb),[
+         {color:'#0E7A3C',values:S.hist7.map(d=>d.prod)},
+         {color:'#D5DBE0',values:S.hist7.map(d=>Math.round(d.prod*1.06))}
+       ],{h:230})}`)}
+    ${card('Calidad del producto',
+      `<div class="metric"><span>Pureza de urea</span><b>46.3% N</b></div>
+       <div class="metric"><span>Humedad</span><b>0.28%</b></div>
+       <div class="metric"><span>Biuret</span><b>0.82%</b></div>
+       <div class="metric"><span>Tamaño de partícula</span><b>2.4 mm</b></div>
+       <div class="metric"><span>Lotes liberados hoy</span><b>6</b></div>
+       <div class="metric"><span>Lotes en cuarentena</span><b style="color:var(--a)">1</b></div>
+       <div class="mini" style="margin-top:12px">Todos los parámetros dentro de especificación, salvo el lote <b>L-2606-E</b> en revisión de biuret.</div>`)}
+  </div>`;
+};
+
+/* ====== INVENTARIO ====== */
+V.inventario=()=>{
+  const total=S.inventario.reduce((a,i)=>a+i.ton,0);
+  const cap=S.inventario.reduce((a,i)=>a+i.cap,0);
+  return `
+  ${head('Operación / Almacenes','Inventarios de Producto Terminado',
+    'Existencias por almacén, capacidad instalada y rotación',
+    `<button class="btn" onclick="exportCSV()">Exportar</button>
+     <button class="btn primary" onclick="toast('Ajuste de inventario registrado (demo)')">Registrar ajuste</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Inventario total',v:N(total),u:'ton',d:'▲ 4.1%',meta:'vs. cierre de ayer',bar:total/cap*100})}
+    ${kpi({l:'Capacidad utilizada',v:Math.round(total/cap*100),u:'%',d:'Óptimo',meta:N(cap)+' ton de capacidad',bar:total/cap*100,st:'ok'})}
+    ${kpi({l:'Lotes activos',v:S.inventario.length,d:'2 por vencer',dd:'dn',meta:'control por lote y fecha',st:'warn'})}
+    ${kpi({l:'Días de cobertura',v:'11.4',u:'días',d:'▲ 0.8',meta:'a ritmo de despacho actual'})}
+  </div>
+
+  ${card('Existencias por almacén y producto',
+    `<div class="tw"><table class="t">
+      <thead><tr><th>SKU</th><th>Producto</th><th>Almacén / ubicación</th><th>Lote</th><th class="num">Toneladas</th><th class="num">Capacidad</th><th style="width:150px">Ocupación</th><th>Caducidad</th><th>Estado</th></tr></thead>
+      <tbody>${S.inventario.map(i=>{
+        const p=i.ton/i.cap*100;
+        const st=p<25?['b','Crítico']:p<45?['w','Bajo']:['ok','Normal'];
+        return `<tr>
+          <td class="muted">${i.sku}</td>
+          <td class="strong">${i.prod}</td>
+          <td class="muted">${i.almacen}</td>
+          <td>${i.lote}</td>
+          <td class="num"><b>${N(i.ton)}</b></td>
+          <td class="num muted">${N(i.cap)}</td>
+          <td><div class="bar" style="margin:0"><i class="${st[0]==='ok'?'':st[0]==='w'?'w':'b'}" style="width:${p}%"></i></div>
+              <div style="font-size:10px;color:var(--t3);margin-top:3px">${Math.round(p)}%</div></td>
+          <td class="muted">${i.lib.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'2-digit'})}</td>
+          <td><span class="pill ${st[0]}">${st[1]}</span></td>
+        </tr>`}).join('')}</tbody>
+    </table></div>`,'',true)}
+
+  <div class="grid g2">
+    ${card('Ocupación por almacén',
+      (()=>{
+        const g={};
+        S.inventario.forEach(i=>{ const k=i.almacen.split('·')[0].trim(); g[k]=g[k]||{t:0,c:0}; g[k].t+=i.ton; g[k].c+=i.cap; });
+        return Object.entries(g).map(([k,v])=>`
+          <div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+              <b>${k}</b><span style="color:var(--t3)">${N(v.t)} / ${N(v.c)} ton · ${Math.round(v.t/v.c*100)}%</span>
+            </div>
+            <div class="bar" style="height:7px;margin:0"><i style="width:${v.t/v.c*100}%"></i></div>
+          </div>`).join('');
+      })())}
+    ${card('Rotación de producto terminado',
+      `<div class="metric"><span>Rotación mensual</span><b>1.8×</b></div>
+       <div class="metric"><span>Días promedio en almacén</span><b>16.2</b></div>
+       <div class="metric"><span>Producto con mayor salida</span><b>Urea granulada</b></div>
+       <div class="metric"><span>Producto con menor salida</span><b>Urea técnica</b></div>
+       <div class="metric"><span>Mermas del mes</span><b>0.14%</b></div>
+       <div class="mini" style="margin-top:12px">La urea granulada representa el <b>78%</b> del volumen despachado del mes.</div>`)}
+  </div>`;
+};
+
+/* ====== VENTAS ====== */
+V.ventas=()=>{
+  const sum={}; S.mov.forEach(m=>sum[m.pedido]=(sum[m.pedido]||0)+m.ton);
+  const totalComp=S.pedidos.reduce((a,p)=>a+p.comprometido,0);
+  const totalDesp=S.pedidos.reduce((a,p)=>a+(sum[p.folio]||0),0);
+  return `
+  ${head('Comercial / Comercialización','Ventas y Pedidos',
+    'Cartera de pedidos, cumplimiento por cliente y valor facturado',
+    `<select class="sel"><option>Mes en curso</option><option>Trimestre</option></select>
+     <button class="btn" onclick="exportCSV()">Exportar cartera</button>
+     <button class="btn primary" onclick="toast('Nuevo pedido capturado (demo)')">Nuevo pedido</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Toneladas comprometidas',v:N(totalComp),u:'ton',d:'▲ 6.4%',meta:'cartera del mes en curso'})}
+    ${kpi({l:'Toneladas despachadas',v:N(totalDesp),u:'ton',d:'▲ 4.2%',meta:'avance '+Math.round(totalDesp/totalComp*100)+'% de la cartera',bar:totalDesp/totalComp*100})}
+    ${kpi({l:'Valor de la cartera',v:'$'+short(totalComp*7820),u:'MXN',d:'▲ 5.9%',meta:'precio promedio $7,820/ton'})}
+    ${kpi({l:'Pedidos con retraso',v:'1',d:'Dentro',meta:'meta ≤ 2 por semana',st:'ok'})}
+  </div>
+
+  ${card('Cartera de pedidos del mes',
+    `<div class="tw"><table class="t">
+      <thead><tr><th>Pedido</th><th>Cliente</th><th>Destino</th><th>Producto</th><th class="num">Comprometido</th><th class="num">Despachado</th><th style="width:150px">Avance</th><th class="num">Valor</th><th>Entrega</th><th>Estado</th></tr></thead>
+      <tbody>${S.pedidos.map(p=>{
+        const d=sum[p.folio]||0, pct=d/p.comprometido*100;
+        const st=pct>=100?['ok','Cumplido']:pct>=78?['w','En curso']:['n','Programado'];
+        return `<tr>
+          <td class="strong">${p.folio}</td>
+          <td>${p.cliente}</td>
+          <td class="muted">${p.destino}</td>
+          <td class="muted">${p.producto}</td>
+          <td class="num">${N(p.comprometido)}</td>
+          <td class="num"><b>${N(d,1)}</b></td>
+          <td><div class="bar" style="margin:0"><i class="${st[0]==='ok'?'':st[0]==='w'?'w':''}" style="width:${Math.min(100,pct)}%"></i></div>
+              <div style="font-size:10px;color:var(--t3);margin-top:3px">${Math.round(pct)}%</div></td>
+          <td class="num">${MXN(p.comprometido*p.precio)}</td>
+          <td class="muted">${p.entrega.toLocaleDateString('es-MX',{day:'2-digit',month:'short'})}</td>
+          <td><span class="pill ${st[0]}">${st[1]}</span></td>
+        </tr>`}).join('')}</tbody>
+    </table></div>`,
+    `<button class="btn sm" onclick="exportCSV()">Descargar</button>`,true)}
+
+  <div class="grid g2">
+    ${card('Volumen despachado por destino',
+      (()=>{
+        const g={}; S.mov.forEach(m=>g[m.destino]=(g[m.destino]||0)+m.ton);
+        const arr=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,8);
+        const max=arr[0]?arr[0][1]:1;
+        return arr.map(([k,v])=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+            <span style="width:170px;font-size:12px;color:var(--t2)">${k}</span>
+            <div class="bar" style="flex:1;margin:0"><i style="width:${v/max*100}%"></i></div>
+            <b style="width:66px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">${N(v,0)}</b>
+          </div>`).join('');
+      })())}
+    ${card('Indicadores comerciales',
+      `<div class="metric"><span>Ticket promedio por pedido</span><b>${MXN(totalComp*7820/S.pedidos.length)}</b></div>
+       <div class="metric"><span>Clientes activos</span><b>${S.pedidos.length}</b></div>
+       <div class="metric"><span>Concentración top 3</span><b>46%</b></div>
+       <div class="metric"><span>Días de crédito promedio</span><b>32 días</b></div>
+       <div class="metric"><span>Cumplimiento de entrega</span><b style="color:var(--g2)">96.2%</b></div>
+       <div class="mini" style="margin-top:12px">El <b>46%</b> del volumen está concentrado en tres clientes. Existe oportunidad de diversificación.</div>`)}
+  </div>`;
+};
+
+/* ====== FINANZAS ====== */
+V.finanzas=()=>{
+  const ton=S.trenes[0].real;
+  const precio=7820, costo=5940;
+  const ing=ton*precio, cst=ton*costo, mar=ing-cst;
+  const costos=[
+    {n:'Gas natural',v:0.42},{n:'Amoniaco',v:0.18},{n:'Energía eléctrica',v:0.11},
+    {n:'Mantenimiento',v:0.09},{n:'Mano de obra',v:0.08},{n:'Logística',v:0.07},{n:'Otros',v:0.05}
+  ];
+  return `
+  ${head('Comercial / Administración','Finanzas Operativas',
+    'Ingresos, costos, margen por tonelada y estructura de gasto',
+    `<select class="sel"><option>Día de hoy</option><option>Mes en curso</option><option>Acumulado anual</option></select>
+     <button class="btn" onclick="exportCSV()">Exportar</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Ingreso estimado del día',v:'$'+short(ing),u:'MXN',d:'▲ 5.1%',meta:precio.toLocaleString('es-MX')+' MXN/ton'})}
+    ${kpi({l:'Costo de producción',v:'$'+short(cst),u:'MXN',d:'▼ 1.2%',meta:costo.toLocaleString('es-MX')+' MXN/ton'})}
+    ${kpi({l:'Margen bruto',v:'$'+short(mar),u:'MXN',d:'▲ 9.4%',meta:(mar/ing*100).toFixed(1)+'% sobre ingreso',bar:mar/ing*100,st:'ok'})}
+    ${kpi({l:'Margen por tonelada',v:'$'+N(precio-costo),u:'MXN',d:'▲ 4.6%',meta:'referencia del mercado: $1,850',st:'ok'})}
+  </div>
+
+  <div class="grid g21">
+    ${card('Ingreso vs. costo · últimos 7 días',
+      `<div class="legend" style="margin-bottom:10px"><span><i style="background:#0E7A3C"></i>Ingreso</span><span><i style="background:#C8102E"></i>Costo</span><span><i style="background:#7FC29B"></i>Margen</span></div>
+       ${chartGrouped(S.hist7.map(d=>d.lb),[
+         {color:'#0E7A3C',values:S.hist7.map(d=>d.desp*precio)},
+         {color:'#C8102E',values:S.hist7.map(d=>d.desp*costo),op:.85},
+         {color:'#7FC29B',values:S.hist7.map(d=>d.desp*(precio-costo))}
+       ],{h:236})}`)}
+    ${card('Estructura de costo por tonelada',
+      (()=>{
+        const color=['#0E7A3C','#2F8F58','#5BA97A','#87C29E','#A9D4BB','#CBDED4','#E1E8E4'];
+        return donut(costos.map((c,i)=>({v:c.v*100,c:color[i]})),168,'% COSTO')+
+        costos.map((c,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px">
+          <i style="width:9px;height:9px;border-radius:2px;background:${color[i]}"></i>
+          <span style="flex:1;color:var(--t2)">${c.n}</span>
+          <b style="font-variant-numeric:tabular-nums">${Math.round(c.v*100)}%</b>
+        </div>`).join('');
+      })())}
+  </div>
+
+  <div class="grid g3">
+    ${card('Punto de equilibrio',
+      `<div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:30px;font-weight:800;letter-spacing:-.03em">1,142</span><span style="font-size:12px;color:var(--t3);font-weight:700">ton/día</span></div>
+       <div class="bar" style="height:7px;margin:10px 0"><i style="width:${Math.min(100,1142/ton*100)}%"></i></div>
+       <div class="mini">Producción actual: <b>${N(ton)} ton</b> · holgura de <b>${N(ton-1142)} ton</b> sobre el equilibrio.</div>`)}
+    ${card('Capital de trabajo',
+      `<div class="metric"><span>Cuentas por cobrar</span><b>$48.2M</b></div>
+       <div class="metric"><span>Cuentas por pagar</span><b>$31.6M</b></div>
+       <div class="metric"><span>Inventario valorizado</span><b>$102.4M</b></div>
+       <div class="metric"><span>Ciclo de conversión</span><b>38 días</b></div>`)}
+    ${card('Desviaciones del mes',
+      `<div class="metric"><span>Presupuesto de producción</span><b style="color:var(--g2)">98.4%</b></div>
+       <div class="metric"><span>Presupuesto de mantenimiento</span><b style="color:var(--a)">106.2%</b></div>
+       <div class="metric"><span>Presupuesto de logística</span><b style="color:var(--g2)">94.1%</b></div>
+       <div class="metric"><span>Gasto administrativo</span><b style="color:var(--g2)">91.7%</b></div>
+       <div class="mini" style="margin-top:10px">Mantenimiento excede presupuesto por el paro programado del Tren 2.</div>`)}
+  </div>`;
+};
+
+/* ====== MANTENIMIENTO ====== */
+V.mantenimiento=()=>{
+  const enEjec=S.mantos.filter(m=>m.estado==='En ejecución').length;
+  return `
+  ${head('Soporte / Confiabilidad','Mantenimiento y Activos',
+    'Órdenes de trabajo, disponibilidad de equipos e indicadores de confiabilidad',
+    `<select class="sel"><option>Todas las áreas</option><option>Planta</option><option>Muelle</option></select>
+     <button class="btn" onclick="exportCSV()">Exportar</button>
+     <button class="btn primary" onclick="toast('Orden de trabajo creada (demo)')">Nueva orden</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Órdenes abiertas',v:S.mantos.filter(m=>m.estado!=='Concluida').length,d:enEjec+' en ejecución',dd:'nt',meta:'backlog controlado',st:'warn'})}
+    ${kpi({l:'Disponibilidad de planta',v:'94.2',u:'%',d:'▲ 0.8 pts',meta:'meta ≥ 92%',bar:94.2,st:'ok'})}
+    ${kpi({l:'MTBF promedio',v:'318',u:'h',d:'▲ 12 h',meta:'tiempo medio entre fallas',st:'ok'})}
+    ${kpi({l:'Cumplimiento de preventivos',v:'89',u:'%',d:'▼ 3 pts',dd:'dn',meta:'meta ≥ 95%',bar:89,st:'warn'})}
+  </div>
+
+  ${card('Órdenes de trabajo activas',
+    `<div class="tw"><table class="t">
+      <thead><tr><th>OT</th><th>Equipo</th><th>Tipo</th><th>Prioridad</th><th>Responsable</th><th class="num">Horas</th><th>Estado</th></tr></thead>
+      <tbody>${S.mantos.map(m=>{
+        const pr=m.prioridad==='Crítica'?['b','Crítica']:m.prioridad==='Alta'?['w','Alta']:['n',m.prioridad];
+        const es=m.estado==='Concluida'?['ok','Concluida']:m.estado==='En ejecución'?['w','En ejecución']:['n','Programada'];
+        return `<tr>
+          <td class="strong">${m.ot}</td>
+          <td>${m.equipo}</td>
+          <td class="muted">${m.tipo}</td>
+          <td><span class="pill ${pr[0]}">${pr[1]}</span></td>
+          <td class="muted">${m.resp}</td>
+          <td class="num">${m.horas}</td>
+          <td><span class="pill ${es[0]}">${es[1]}</span></td>
+        </tr>`}).join('')}</tbody>
+    </table></div>`,'',true)}
+
+  <div class="grid g2">
+    ${card('Disponibilidad por equipo',
+      ['Granulador G-101','Compresor K-201','Torre T-301','Caldera B-402','Banda BT-07']
+      .map((e,i)=>{
+        const v=[98.4,96.1,94.7,92.3,88.9][i];
+        return `<div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+          <span style="width:170px;font-size:12px;color:var(--t2)">${e}</span>
+          <div class="bar" style="flex:1;margin:0"><i class="${v<90?'b':v<95?'w':''}" style="width:${v}%"></i></div>
+          <b style="width:52px;text-align:right;font-size:12px">${v}%</b>
+        </div>`}).join(''))}
+    ${card('Carga de trabajo por responsable',
+      ['J. Ramírez','M. Aguilar','L. Domínguez','R. Cano','S. Bautista']
+      .map((r,i)=>{
+        const v=[7,5,4,3,2][i], max=7;
+        return `<div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+          <span style="width:130px;font-size:12px;color:var(--t2)">${r}</span>
+          <div class="bar" style="flex:1;margin:0"><i style="width:${v/max*100}%"></i></div>
+          <b style="width:76px;text-align:right;font-size:12px">${v} OT</b>
+        </div>`}).join('')+`<div class="mini" style="margin-top:12px">Balance de carga adecuado. El equipo de J. Ramírez está al límite operativo.</div>`)}
+  </div>`;
+};
+
+/* ====== ALERTAS ====== */
+V.alertas=()=>{
+  const al=alertas();
+  const hi=al.filter(a=>a.sev==='high').length;
+  const me=al.filter(a=>a.sev==='med').length;
+  const lo=al.filter(a=>a.sev==='low').length;
+  return `
+  ${head('Soporte / Control operativo','Centro de Alertas',
+    'Reglas de negocio activas sobre datos de operación en tiempo real',
+    `<button class="btn" onclick="toast('Reglas de alerta configuradas (demo)')">Configurar reglas</button>
+     <button class="btn primary" onclick="exportCSV()">Exportar bitácora</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Alertas críticas',v:hi,meta:'SLA excedido en patio',st:hi>0?'bad':'ok'})}
+    ${kpi({l:'Alertas medias',v:me,meta:'pedidos e inventario',st:me>0?'warn':'ok'})}
+    ${kpi({l:'Informativas',v:lo,meta:'producción y mantenimiento',st:'neutral'})}
+    ${kpi({l:'Tiempo de detección',v:'8',u:'s',d:'▲ 22% más rápido',meta:'del evento a la notificación',st:'ok'})}
+  </div>
+
+  ${card('Bitácora de alertas activas',
+    al.length?al.map(a=>`
+      <div class="arow ${a.sev==='high'?'high':a.sev==='med'?'med':'low'}" onclick="verAlerta('${a.titulo.replace(/'/g,"\\'")}','${a.detalle.replace(/'/g,"\\'")}','${a.tipo}')">
+        <div class="ic">${a.ic}</div>
+        <div class="tx"><b>${a.titulo}</b><span>${a.detalle}</span></div>
+        <div class="tm">${a.t}</div>
+      </div>`).join(''):'<div class="empty">No hay alertas activas. La operación está dentro de todos los parámetros.</div>','',true)}
+
+  <div class="grid g2" style="margin-top:14px">
+    ${card('Reglas de negocio activas',
+      `<div class="metric"><span>Camión excede 90 min en patio</span><b style="color:var(--g2)">Activa</b></div>
+       <div class="metric"><span>Pedido alcanza 78% de cumplimiento</span><b style="color:var(--g2)">Activa</b></div>
+       <div class="metric"><span>Inventario por debajo de 25% de capacidad</span><b style="color:var(--g2)">Activa</b></div>
+       <div class="metric"><span>Tren de producción fuera de línea</span><b style="color:var(--g2)">Activa</b></div>
+       <div class="metric"><span>Variación de consumo de gas &gt; 5%</span><b style="color:var(--g2)">Activa</b></div>
+       <div class="metric"><span>Integración sin respuesta &gt; 30 s</span><b style="color:var(--t3)">En pausa</b></div>`)}
+    ${card('Distribución de alertas por origen',
+      (()=>{
+        const or=[{n:'Muelle y despacho',v:hi+2,c:'#C8102E'},
+                  {n:'Comercial / pedidos',v:me,c:'#B45309'},
+                  {n:'Inventarios',v:2,c:'#0E7A3C'},
+                  {n:'Producción',v:lo,c:'#7FC29B'}];
+        const tot=or.reduce((a,b)=>a+b.v,0)||1;
+        return `<div style="display:flex;justify-content:center;padding:4px 0 14px">${donut(or,160,'ALERTAS')}</div>`+
+          or.map(o=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px">
+            <i style="width:9px;height:9px;border-radius:2px;background:${o.c}"></i>
+            <span style="flex:1;color:var(--t2)">${o.n}</span><b>${o.v}</b></div>`).join('');
+      })())}
+  </div>`;
+};
+function verAlerta(t,d,tipo){
+  modal(`
+    <div class="mh">
+      <div><h3>${t}</h3><p>${tipo}</p></div>
+      <button class="x" onclick="closeModal()">×</button>
+    </div>
+    <div class="mb">
+      <div class="mini" style="margin-bottom:14px">${d}</div>
+      <ul class="tl">
+        <li class="done"><b>Evento detectado automáticamente</b><span>Regla de negocio ejecutada sobre el flujo de datos del muelle</span></li>
+        <li class="done"><b>Notificación enviada</b><span>Supervisor de patio y dirección de operaciones</span></li>
+        <li class="now"><b>Acción pendiente</b><span>Confirmar atención y registrar causa raíz</span></li>
+      </ul>
+    </div>
+    <div class="mf">
+      <button class="btn" onclick="closeModal()">Cerrar</button>
+      <button class="btn primary" onclick="closeModal();toast('Alerta marcada como atendida')">Marcar como atendida</button>
+    </div>`);
+}
+
+/* ====== SISTEMAS ====== */
+V.sistemas=()=>{
+  return `
+  ${head('Soporte / Tecnología','Sistemas e Integración de Datos',
+    'Fuentes conectadas, salud del dato y captura desde Excel',
+    `<button class="btn" onclick="exportCSV()">Exportar inventario de datos</button>
+     <button class="btn primary" onclick="toast('Sincronización completa ejecutada (demo)')">Sincronizar ahora</button>`)}
+
+  <div class="grid g4">
+    ${kpi({l:'Registros procesados hoy',v:'66,482',d:'▲ 12.4%',meta:'7 fuentes activas',st:'ok'})}
+    ${kpi({l:'Latencia promedio',v:'1.2',u:'s',d:'Óptimo',meta:'de la fuente al dashboard',st:'ok'})}
+    ${kpi({l:'Disponibilidad',v:'99.94',u:'%',d:'SLA 99.9%',meta:'últimos 30 días',bar:99.94,st:'ok'})}
+    ${kpi({l:'Fuentes conectadas',v:'6',u:'/ 7',d:'1 parcial',dd:'nt',meta:'SAP Pemex en modo lectura',st:'warn'})}
+  </div>
+
+  <div class="grid g21">
+    ${card('Integraciones y fuentes de datos',
+      `<div class="tw"><table class="t">
+        <thead><tr><th>Fuente</th><th>Tipo</th><th>Estado</th><th class="num">Latencia</th><th class="num">Registros hoy</th><th>Última sincronización</th></tr></thead>
+        <tbody>${S.integraciones.map(i=>`
+          <tr>
+            <td class="strong">${i.n}</td>
+            <td class="muted">${i.t}</td>
+            <td><span class="pill ${i.st==='Conectado'?'ok':'w'}">${i.st}</span></td>
+            <td class="num">${i.lat}</td>
+            <td class="num">${i.reg}</td>
+            <td class="muted">hace ${rnd(1,9)} min</td>
+          </tr>`).join('')}</tbody>
+      </table></div>`,'',true)}
+    ${card('Captura desde Excel',
+      `<div class="drop" onclick="simularExcel()">
+        <b>Arrastre su archivo .xlsx</b>
+        <span>o haga clic para simular la carga del corte de patio</span>
+      </div>
+      <div class="prog" id="prog"><i id="progBar"></i></div>
+      <div class="msg" id="progMsg"></div>
+      <button class="btn primary" style="width:100%;justify-content:center;margin-top:12px" onclick="simularExcel()">Simular carga de Excel (48 filas)</button>
+      <div class="mini" style="margin-top:12px;border-top:1px solid var(--bd2);padding-top:11px">
+        Su Excel no se sustituye: se conecta al núcleo central. Cada bloque nuevo (ventas, inventarios, finanzas) se monta sobre el mismo cerebro de datos.
+      </div>`)}
+  </div>
+
+  <div class="grid g3">
+    ${card('Salud del dato',
+      `<div class="metric"><span>Registros completos</span><b style="color:var(--g2)">98.6%</b></div>
+       <div class="metric"><span>Duplicados detectados</span><b>14</b></div>
+       <div class="metric"><span>Registros sin placas</span><b style="color:var(--a)">3</b></div>
+       <div class="metric"><span>Validaciones activas</span><b>27</b></div>
+       <div class="mini" style="margin-top:11px">Las validaciones se ejecutan en el momento de la captura, no al cierre del día.</div>`)}
+    ${card('Usuarios y roles',
+      `<div class="metric"><span>Operadores de patio</span><b>18</b></div>
+       <div class="metric"><span>Supervisores</span><b>6</b></div>
+       <div class="metric"><span>Gerencia y dirección</span><b>9</b></div>
+       <div class="metric"><span>Administradores de sistema</span><b>2</b></div>
+       <div class="metric"><span>Accesos con doble factor</span><b style="color:var(--g2)">100%</b></div>`)}
+    ${card('Reportes programados',
+      `<div class="metric"><span>Corte de patio 07:00</span><b style="color:var(--g2)">Activo</b></div>
+       <div class="metric"><span>Reporte de producción por turno</span><b style="color:var(--g2)">Activo</b></div>
+       <div class="metric"><span>Cartera de pedidos semanal</span><b style="color:var(--g2)">Activo</b></div>
+       <div class="metric"><span>Indicadores financieros mensuales</span><b style="color:var(--g2)">Activo</b></div>
+       <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="exportCSV()">Descargar reporte consolidado</button>`)}
+  </div>`;
+};
+
+/* ---------------- ROUTER ---------------- */
+function renderSidebar(){
+  $('#sidebar').innerHTML=NAV.map(g=>`
+    <div class="nav-group">
+      <h4>${g.g}</h4>
+      ${g.items.map(it=>{
+        const al=alertas().length;
+        const bdg = it.id==='alertas' && al ? `<span class="bdg">${al}</span>` : '';
+        return `<div class="nav-item ${S.view===it.id?'on':''}" onclick="go('${it.id}')">
+          ${icon(it.ic,15)}<span class="lb">${it.lb}</span>${bdg}
+        </div>`;
+      }).join('')}
+    </div>`).join('')+`
+    <div class="sb-foot">
+      <div class="st"><span>Entorno</span><b>Producción</b></div>
+      <div class="st"><span>Versión</span><b>2.4.1</b></div>
+      <div class="st"><span>Última sync</span><b id="syncT">ahora</b></div>
+    </div>`;
+}
+
+function go(v){
+  S.view=v;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+  const al=alertas().length;
+  $('#bellCount').textContent=al;
+  $('#bellCount').style.display=al?'grid':'none';
+}
+
+function render(){
+  renderSidebar();
+  $('#view').innerHTML = V[S.view]();
+  const al=alertas().length;
+  $('#bellCount').textContent=al;
+  $('#bellCount').style.display=al?'grid':'none';
+  if(S.view==='muelle') bindMuelle();
+}
+
+function bindMuelle(){
+  const form=$('#movForm');
+  if(!form) return;
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const tipo=form.querySelector('input[name=tipo]:checked').value;
+    const placas=$('#fPla').value.trim().toUpperCase();
+    const ton=parseFloat($('#fTon').value);
+    const msg=$('#fMsg');
+    const errs=[];
+    if(!placas) errs.push('placas requeridas');
+    if(!(ton>0)) errs.push('toneladas debe ser mayor a 0');
+    if(errs.length){ msg.className='msg err'; msg.textContent='Falta: '+errs.join(' · '); return; }
+    const now=new Date();
+    const ped=S.pedidos.find(p=>p.folio===$('#fPed').value)||S.pedidos[0];
+    const entrada = tipo==='salida' ? new Date(now.getTime()-rnd(24,68)*6e4) : now;
+    S.mov.push({
+      id:++S.seq, placas, transportista:$('#fTra').value, producto:ped.producto,
+      ton, entrada, salida: tipo==='salida'?now:null,
+      pedido:ped.folio, cliente:ped.cliente, destino:ped.destino,
+      anden:$('#fAnd').value, nuevo:true
+    });
+    msg.className='msg ok';
+    msg.textContent = tipo==='salida' ? 'Movimiento guardado · dashboard actualizado' : 'Entrada registrada · camión en patio';
+    $('#fPla').value='';
+    toast('Movimiento '+String(S.seq).slice(-4)+' registrado · dashboard actualizado en 2.8 s');
+    setTimeout(()=>{ const v=S.view; S.view='__x'; render(); S.view=v; render(); },320);
+  });
+}
+
+function cerrarCamion(id){
+  const m=S.mov.find(x=>x.id===id);
+  if(!m||m.salida) return;
+  m.salida=new Date(); m.nuevo=true;
+  render();
+  toast('Salida registrada · '+m.placas+' · ciclo '+Math.round(mins(m.salida-m.entrada))+' min');
+}
+
+function simularRetraso(){
+  const now=new Date();
+  const ped=pick(S.pedidos);
+  S.mov.push({
+    id:++S.seq, placas:'XC-'+rnd(10000,99999), transportista:pick(TRANSPORTISTAS),
+    producto:ped.producto, ton:rnd(260,315)/10,
+    entrada:new Date(now.getTime()-rnd(96,142)*6e4), salida:null,
+    pedido:ped.folio, cliente:ped.cliente, destino:ped.destino,
+    anden:'A'+rnd(1,6), nuevo:true
+  });
+  render();
+  toast('Alerta crítica generada: camión excede el SLA de 90 min en patio','err');
+}
+
+function simularExcel(){
+  const bar=$('#progBar'), wrap=$('#prog'), msg=$('#progMsg');
+  if(!wrap){ go('sistemas'); return; }
+  wrap.style.display='block'; bar.style.width='0%'; msg.className='msg'; msg.textContent='Leyendo archivo…';
+  let p=0;
+  const it=setInterval(()=>{
+    p+=rnd(9,21); if(p>100) p=100;
+    bar.style.width=p+'%';
+    if(p>=100){
+      clearInterval(it);
+      msg.className='msg ok';
+      msg.textContent='48 filas leídas · 47 válidas · 1 con error (placas vacías)';
+      const now=new Date();
+      for(let i=0;i<10;i++){
+        const ped=pick(S.pedidos);
+        const entrada=new Date(now.getTime()-rnd(8,300)*6e4);
+        let salida=Math.random()<0.2?null:new Date(entrada.getTime()+rnd(28,102)*6e4);
+        if(salida&&salida>now) salida=null;
+        S.mov.push({
+          id:++S.seq, placas:'XC-'+rnd(10000,99999), transportista:pick(TRANSPORTISTAS),
+          producto:ped.producto, ton:rnd(238,318)/10, entrada, salida,
+          pedido:ped.folio, cliente:ped.cliente, destino:ped.destino,
+          anden:'A'+rnd(1,6), nuevo:true
+        });
+      }
+      render();
+      toast('Excel conectado · dashboard actualizado sin captura manual');
+      setTimeout(()=>{ wrap.style.display='none'; },2400);
+    }
+  },130);
+}
+
+function exportCSV(){
+  const head=['Folio','Placas','Transportista','Producto','Toneladas','Entrada','Salida','Ciclo_min','Estado','Pedido','Cliente','Destino','Anden'];
+  const rows=[...S.mov].sort((a,b)=>a.entrada-b.entrada).map(m=>{
+    const t=m.salida?Math.round(mins(m.salida-m.entrada)):Math.round(mins(new Date()-m.entrada));
+    return [m.id,m.placas,m.transportista,m.producto,m.ton,hhmm(m.entrada),m.salida?hhmm(m.salida):'',t,estadoDe(m).txt,m.pedido,m.cliente,m.destino,m.anden];
+  });
+  const csv='\uFEFF'+[head,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='proagro_operacion_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  toast('Reporte exportado · '+rows.length+' registros');
+}
+
+/* ---------------- TOPBAR ACTIONS ---------------- */
+$('#btnAuto').addEventListener('click',()=>{
+  S.auto=!S.auto;
+  $('#btnAuto').style.color = S.auto ? '' : 'var(--r)';
+  $('#btnAuto').title = S.auto ? 'Pausar simulación' : 'Reanudar simulación';
+  toast(S.auto?'Simulación en vivo activada':'Simulación en vivo pausada');
+});
+
+/* reloj + auto simulación */
+setInterval(()=>{
+  const t=$('#syncT'); if(t) t.textContent='hace '+(new Date().getSeconds()%59)+' s';
+},1000);
+
+setInterval(()=>{
+  if(!S.auto) return;
+  const patio=S.mov.filter(m=>!m.salida);
+  if(patio.length && Math.random()<0.5){
+    const m=pick(patio);
+    m.salida=new Date(); m.nuevo=true;
+  }else{
+    const ped=pick(S.pedidos);
+    S.mov.push({
+      id:++S.seq, placas:'XC-'+rnd(10000,99999), transportista:pick(TRANSPORTISTAS),
+      producto:ped.producto, ton:rnd(238,318)/10,
+      entrada:new Date(), salida:null, pedido:ped.folio, cliente:ped.cliente,
+      destino:ped.destino, anden:'A'+rnd(1,6), nuevo:true
+    });
+  }
+  if(['dashboard','muelle','alertas'].includes(S.view)){
+    if(S.view==='muelle'){
+      const f=document.querySelector('#movForm');
+      const vals = f ? [...f.querySelectorAll('input,select')].map(i=>i.value) : null;
+      render();
+      if(vals){
+        const f2=document.querySelector('#movForm');
+        if(f2) [...f2.querySelectorAll('input,select')].forEach((i,k)=>{ if(i.type!=='radio') i.value=vals[k]; });
+      }
+    } else {
+      render();
+    }
+  } else {
+    const al=alertas().length;
+    $('#bellCount').textContent=al;
+    $('#bellCount').style.display=al?'grid':'none';
+  }
+},16000);
+
+/* ---------------- ARRANQUE ---------------- */
+go('dashboard');
+</script>
+</body>
+</html>
